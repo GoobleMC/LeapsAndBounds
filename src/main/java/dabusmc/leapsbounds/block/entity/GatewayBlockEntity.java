@@ -18,18 +18,40 @@ import org.jspecify.annotations.Nullable;
 
 public class GatewayBlockEntity extends BlockEntity
 {
-    public GatewayBlockEntity(BlockPos worldPosition, BlockState blockState)
+    public static boolean isValidGateway(Level level, BlockPos pos)
     {
-        super(ModBlockEntities.GATEWAY_BE.get(), worldPosition, blockState);
+        if (level.getBlockEntity(pos) instanceof GatewayBlockEntity gateway)
+        {
+            return gateway.isStructureValid();
+        }
+
+        return false;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, GatewayBlockEntity blockEntity)
+    {
+        if (level.getGameTime() % 20 == 0)
+        {
+            blockEntity.structureValid = hasValidStructure(level, pos);
+        }
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, GatewayBlockEntity blockEntity)
     {
-        if (level.getGameTime() % 2 != 0)
-            return;
+        if (level.getGameTime() % 20 == 0)
+        {
+            blockEntity.structureValid = hasValidStructure(level, pos);
+        }
 
-        if (!hasValidStructure(level, pos))
+        if (level.getGameTime() % 2 != 0)
+        {
             return;
+        }
+
+        if (!blockEntity.structureValid)
+        {
+            return;
+        }
 
         RandomSource random = level.getRandom();
 
@@ -38,18 +60,6 @@ public class GatewayBlockEntity extends BlockEntity
         double z = pos.getZ() + 0.2 + random.nextDouble() * 0.6;
 
         level.addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0.2, 0.2, 0.2);
-    }
-
-    @Override
-    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket()
-    {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries)
-    {
-        return saveWithoutMetadata(registries);
     }
 
     private static boolean hasValidStructure(Level level, BlockPos gatewayPos)
@@ -69,5 +79,29 @@ public class GatewayBlockEntity extends BlockEntity
         }
 
         return rodCount == 4;
+    }
+
+    private boolean structureValid = false;
+
+    public GatewayBlockEntity(BlockPos worldPosition, BlockState blockState)
+    {
+        super(ModBlockEntities.GATEWAY_BE.get(), worldPosition, blockState);
+    }
+
+    public boolean isStructureValid()
+    {
+        return structureValid;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket()
+    {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries)
+    {
+        return saveWithoutMetadata(registries);
     }
 }

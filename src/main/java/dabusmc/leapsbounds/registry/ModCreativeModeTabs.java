@@ -31,6 +31,7 @@ public class ModCreativeModeTabs
     {
         return ((itemDisplayParameters, output) -> {
             output.accept(ModItems.LINKER);
+            output.accept(ModBlocks.GATEWAY);
         });
     }
 

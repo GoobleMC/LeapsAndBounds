@@ -1,5 +1,7 @@
 {
   "creativetab.leapsandbounds.leapsandbounds_tab": "Leaps and Bounds",
 
-  "item.leapsbounds.linker_tool": "Transdimensional Linker"
+  "item.leapsbounds.linker_tool": "Transdimensional Linker",
+
+  "block.leapsbounds.gateway": "Quantum Barrier Collapser"
 }

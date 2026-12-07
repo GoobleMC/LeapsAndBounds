@@ -1,6 +1,7 @@
 package dabusmc.leapsbounds.datagen;
 
 import dabusmc.leapsbounds.Reference;
+import dabusmc.leapsbounds.registry.ModBlocks;
 import dabusmc.leapsbounds.registry.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -19,5 +20,7 @@ public class ModModelProvider extends ModelProvider
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels)
     {
         itemModels.generateFlatItem(ModItems.LINKER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        blockModels.createTrivialCube(ModBlocks.GATEWAY.get());
     }
 }

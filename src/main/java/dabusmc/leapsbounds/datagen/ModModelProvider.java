@@ -22,5 +22,6 @@ public class ModModelProvider extends ModelProvider
         itemModels.generateFlatItem(ModItems.LINKER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         blockModels.createTrivialCube(ModBlocks.GATEWAY.get());
+        blockModels.createTrivialCube(ModBlocks.ENERGIZING_ROD.get());
     }
 }

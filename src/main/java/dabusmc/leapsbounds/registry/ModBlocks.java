@@ -22,6 +22,12 @@ public class ModBlocks
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.IRON)));
 
+    public static final DeferredBlock<Block> ENERGIZING_ROD = registerBlock("energizing_rod",
+            properties -> new Block(properties
+                    .strength(4f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.IRON)));
+
     public static void register(IEventBus bus)
     {
         BLOCKS.register(bus);

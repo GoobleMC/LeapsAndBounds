@@ -30,8 +30,10 @@ public class ModCreativeModeTabs
     private static CreativeModeTab.DisplayItemsGenerator getDisplayItems()
     {
         return ((itemDisplayParameters, output) -> {
-            output.accept(ModItems.LINKER);
             output.accept(ModBlocks.GATEWAY);
+            output.accept(ModBlocks.ENERGIZING_ROD);
+
+            output.accept(ModItems.LINKER);
         });
     }
 

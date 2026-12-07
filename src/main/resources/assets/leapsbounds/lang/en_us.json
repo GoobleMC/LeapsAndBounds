@@ -1,0 +1,9 @@
+{
+  "leapsbounds.configuration.title": "Leaps and Bounds Configs",
+  "leapsbounds.configuration.section.leapsbounds.common.toml": "Leaps and Bounds Configs",
+  "leapsbounds.configuration.section.leapsbounds.common.toml.title": "Leaps and Bounds Configs",
+  "leapsbounds.configuration.items": "Item List",
+  "leapsbounds.configuration.logDirtBlock": "Log Dirt Block",
+  "leapsbounds.configuration.magicNumberIntroduction": "Magic Number Text",
+  "leapsbounds.configuration.magicNumber": "Magic Number"
+}

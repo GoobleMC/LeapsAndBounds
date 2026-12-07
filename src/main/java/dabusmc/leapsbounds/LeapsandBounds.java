@@ -1,5 +1,6 @@
 package dabusmc.leapsbounds;
 
+import dabusmc.leapsbounds.registry.ModItems;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
@@ -22,7 +23,7 @@ public class LeapsandBounds
     {
         modEventBus.addListener(this::commonSetup);
 
-
+        ModItems.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);

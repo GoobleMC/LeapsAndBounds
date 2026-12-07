@@ -1,5 +1,6 @@
 package dabusmc.leapsbounds;
 
+import dabusmc.leapsbounds.registry.ModCreativeModeTabs;
 import dabusmc.leapsbounds.registry.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -24,23 +25,15 @@ public class LeapsandBounds
     {
         modEventBus.addListener(this::commonSetup);
 
+        ModCreativeModeTabs.register(modEventBus);
         ModItems.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
-        modEventBus.addListener(this::addCreative);
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event)
     {
-    }
-
-    private void addCreative(BuildCreativeModeTabContentsEvent event)
-    {
-        if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES)
-        {
-            event.accept(ModItems.LINKER);
-        }
     }
 
     @SubscribeEvent

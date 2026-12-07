@@ -1,9 +1,11 @@
 package dabusmc.leapsbounds.datagen;
 
 import dabusmc.leapsbounds.Reference;
+import dabusmc.leapsbounds.registry.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
 
 public class ModModelProvider extends ModelProvider
@@ -16,6 +18,6 @@ public class ModModelProvider extends ModelProvider
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels)
     {
-        super.registerModels(blockModels, itemModels);
+        itemModels.generateFlatItem(ModItems.LINKER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 }

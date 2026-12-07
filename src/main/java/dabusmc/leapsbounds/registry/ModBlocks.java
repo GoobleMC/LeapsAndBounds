@@ -29,6 +29,13 @@ public class ModBlocks
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.IRON)));
 
+    public static final DeferredBlock<Block> CREATIVE_POWER_BANK = registerBlock("creative_power_bank",
+            properties -> new Block(properties
+                    .strength(4f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.IRON)));
+
+
     public static void register(IEventBus bus)
     {
         BLOCKS.register(bus);

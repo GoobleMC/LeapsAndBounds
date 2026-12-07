@@ -23,5 +23,6 @@ public class ModModelProvider extends ModelProvider
 
         blockModels.createTrivialCube(ModBlocks.GATEWAY.get());
         blockModels.createTrivialCube(ModBlocks.ENERGIZING_ROD.get());
+        blockModels.createTrivialCube(ModBlocks.CREATIVE_POWER_BANK.get());
     }
 }

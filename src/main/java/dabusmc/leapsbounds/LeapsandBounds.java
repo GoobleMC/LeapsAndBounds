@@ -6,7 +6,10 @@ import dabusmc.leapsbounds.registry.ModCreativeModeTabs;
 import dabusmc.leapsbounds.registry.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
@@ -35,11 +38,19 @@ public class LeapsandBounds
         ModBlockEntities.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
+        modEventBus.addListener(this::registerCapabilities);
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event)
     {
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event)
+    {
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_POWER_BANK_BE.get(),
+                (blockEntity, side) -> InfiniteEnergyHandler.INSTANCE
+        );
     }
 
     @SubscribeEvent

@@ -83,7 +83,6 @@ public class GatewayBlock extends BaseEntityBlock
 
     private static class EnergyCosts
     {
-        // FIXME: This is higher than it will be for testing purposes
-        public static final int CONVERT_LINKER = 5000;
+        public static final int CONVERT_LINKER = 200;
     }
 }

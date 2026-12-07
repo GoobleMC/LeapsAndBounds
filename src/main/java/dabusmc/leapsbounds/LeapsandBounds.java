@@ -1,6 +1,7 @@
 package dabusmc.leapsbounds;
 
 import dabusmc.leapsbounds.registry.ModItems;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
@@ -36,6 +37,10 @@ public class LeapsandBounds
 
     private void addCreative(BuildCreativeModeTabContentsEvent event)
     {
+        if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES)
+        {
+            event.accept(ModItems.LINKER);
+        }
     }
 
     @SubscribeEvent

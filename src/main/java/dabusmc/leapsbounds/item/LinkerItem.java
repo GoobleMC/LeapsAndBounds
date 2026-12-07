@@ -4,10 +4,8 @@ import net.minecraft.world.item.Item;
 
 public class LinkerItem extends Item
 {
-    public LinkerItem()
+    public LinkerItem(Properties properties)
     {
-        Item.Properties properties = new Item.Properties();
-        properties.stacksTo(1);
         super(properties);
     }
 }

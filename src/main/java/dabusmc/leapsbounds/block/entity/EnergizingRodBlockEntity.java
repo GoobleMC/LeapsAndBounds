@@ -32,6 +32,7 @@ public class EnergizingRodBlockEntity extends BlockEntity
     };
 
     private final EnergyHandler exposedEnergy = new LimitingEnergyHandler(energy, Integer.MAX_VALUE, 0);
+    private final EnergyHandler gatewayEnergy = new LimitingEnergyHandler(energy, 0, Integer.MAX_VALUE);
 
     public EnergizingRodBlockEntity(BlockPos worldPosition, BlockState blockState)
     {
@@ -41,6 +42,11 @@ public class EnergizingRodBlockEntity extends BlockEntity
     public EnergyHandler getEnergy()
     {
         return exposedEnergy;
+    }
+
+    public EnergyHandler getGatewayEnergy()
+    {
+        return gatewayEnergy;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, EnergizingRodBlockEntity blockEntity)

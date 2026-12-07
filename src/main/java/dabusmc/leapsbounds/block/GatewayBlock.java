@@ -27,25 +27,38 @@ public class GatewayBlock extends BaseEntityBlock
         super(properties);
     }
 
+    private boolean consumePower(Level level, BlockPos pos, int amount)
+    {
+        if (level.getBlockEntity(pos) instanceof GatewayBlockEntity gateway)
+        {
+            return gateway.consumeFromRods(amount);
+        }
+
+        return false;
+    }
+
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand, BlockHitResult hitResult)
     {
-        if(!GatewayBlockEntity.isValidGateway(level, pos))
+        if (!GatewayBlockEntity.isValidGateway(level, pos))
             return InteractionResult.FAIL;
 
-        if(!itemStack.is(Items.STICK))
+        if (!itemStack.is(Items.STICK))
             return InteractionResult.FAIL;
 
-        if(!level.isClientSide())
+        if (level.isClientSide())
+            return InteractionResult.SUCCESS;
+
+        if (!consumePower(level, pos, EnergyCosts.CONVERT_LINKER))
+            return InteractionResult.FAIL;
+
+        itemStack.shrink(1);
+
+        ItemStack linker = ModItems.LINKER.toStack();
+        if (!player.getInventory().add(linker))
         {
-            itemStack.shrink(1);
-
-            ItemStack linker = ModItems.LINKER.toStack();
-            if (!player.getInventory().add(linker))
-            {
-                player.drop(linker, false, Prediction.PREDICTED);
-            }
+            player.drop(linker, false, Prediction.PREDICTED);
         }
 
         return InteractionResult.SUCCESS;
@@ -66,5 +79,11 @@ public class GatewayBlock extends BaseEntityBlock
         }
 
         return createTickerHelper(type, ModBlockEntities.GATEWAY_BE.get(), GatewayBlockEntity::clientTick);
+    }
+
+    private static class EnergyCosts
+    {
+        // FIXME: This is higher than it will be for testing purposes
+        public static final int CONVERT_LINKER = 5000;
     }
 }

@@ -14,7 +14,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GatewayBlockEntity extends BlockEntity
 {
@@ -32,7 +36,7 @@ public class GatewayBlockEntity extends BlockEntity
     {
         if (level.getGameTime() % 20 == 0)
         {
-            blockEntity.structureValid = hasValidStructure(level, pos);
+            blockEntity.updateStructure(level, pos);
         }
     }
 
@@ -40,7 +44,7 @@ public class GatewayBlockEntity extends BlockEntity
     {
         if (level.getGameTime() % 20 == 0)
         {
-            blockEntity.structureValid = hasValidStructure(level, pos);
+            blockEntity.updateStructure(level, pos);
         }
 
         if (level.getGameTime() % 2 != 0)
@@ -62,9 +66,50 @@ public class GatewayBlockEntity extends BlockEntity
         level.addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0.2, 0.2, 0.2);
     }
 
-    private static boolean hasValidStructure(Level level, BlockPos gatewayPos)
+    private boolean structureValid = false;
+    private final List<BlockPos> rodPositions = new ArrayList<>();
+
+    public GatewayBlockEntity(BlockPos worldPosition, BlockState blockState)
     {
-        int rodCount = 0;
+        super(ModBlockEntities.GATEWAY_BE.get(), worldPosition, blockState);
+    }
+
+    public boolean isStructureValid()
+    {
+        return structureValid;
+    }
+
+    public boolean consumeFromRods(int amount)
+    {
+        if (!structureValid || level == null)
+        {
+            return false;
+        }
+
+        try (Transaction transaction = Transaction.openRoot())
+        {
+            for (BlockPos rodPos : rodPositions)
+            {
+                if (!(level.getBlockEntity(rodPos) instanceof EnergizingRodBlockEntity rod))
+                {
+                    return false;
+                }
+
+                int extracted = rod.getGatewayEnergy().extract(amount, transaction);
+                if (extracted < amount)
+                {
+                    return false;
+                }
+            }
+
+            transaction.commit();
+            return true;
+        }
+    }
+
+    private void updateStructure(Level level, BlockPos gatewayPos)
+    {
+        rodPositions.clear();
 
         for (Direction direction : Direction.values())
         {
@@ -75,22 +120,17 @@ public class GatewayBlockEntity extends BlockEntity
             boolean hasRod = level.getBlockState(rodPos).is(ModBlocks.ENERGIZING_ROD.get());
 
             if (hasAirspace && hasRod)
-                rodCount++;
+            {
+                rodPositions.add(rodPos.immutable());
+            }
         }
 
-        return rodCount == 4;
-    }
+        structureValid = rodPositions.size() == 4;
 
-    private boolean structureValid = false;
-
-    public GatewayBlockEntity(BlockPos worldPosition, BlockState blockState)
-    {
-        super(ModBlockEntities.GATEWAY_BE.get(), worldPosition, blockState);
-    }
-
-    public boolean isStructureValid()
-    {
-        return structureValid;
+        if (!structureValid)
+        {
+            rodPositions.clear();
+        }
     }
 
     @Override

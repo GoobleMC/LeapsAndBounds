@@ -2,6 +2,7 @@ package dabusmc.leapsbounds.registry;
 
 import dabusmc.leapsbounds.Reference;
 import dabusmc.leapsbounds.block.CreativePowerBankBlock;
+import dabusmc.leapsbounds.block.EnergizingRodBlock;
 import dabusmc.leapsbounds.block.GatewayBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
@@ -25,7 +26,7 @@ public class ModBlocks
                     .sound(SoundType.IRON)));
 
     public static final DeferredBlock<Block> ENERGIZING_ROD = registerBlock("energizing_rod",
-            properties -> new Block(properties
+            properties -> new EnergizingRodBlock(properties
                     .strength(4f)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.IRON)));

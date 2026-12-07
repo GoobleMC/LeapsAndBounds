@@ -49,8 +49,10 @@ public class LeapsandBounds
     private void registerCapabilities(RegisterCapabilitiesEvent event)
     {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_POWER_BANK_BE.get(),
-                (blockEntity, side) -> InfiniteEnergyHandler.INSTANCE
-        );
+                (blockEntity, side) -> InfiniteEnergyHandler.INSTANCE);
+
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.ENERGIZING_ROD_BE.get(),
+                (blockEntity, side) -> blockEntity.getEnergy());
     }
 
     @SubscribeEvent

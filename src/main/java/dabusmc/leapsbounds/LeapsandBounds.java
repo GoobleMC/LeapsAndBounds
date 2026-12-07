@@ -1,5 +1,6 @@
 package dabusmc.leapsbounds;
 
+import dabusmc.leapsbounds.registry.ModBlockEntities;
 import dabusmc.leapsbounds.registry.ModBlocks;
 import dabusmc.leapsbounds.registry.ModCreativeModeTabs;
 import dabusmc.leapsbounds.registry.ModItems;
@@ -30,6 +31,8 @@ public class LeapsandBounds
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+
+        ModBlockEntities.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);

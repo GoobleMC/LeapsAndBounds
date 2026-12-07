@@ -1,6 +1,7 @@
 package dabusmc.leapsbounds.registry;
 
 import dabusmc.leapsbounds.Reference;
+import dabusmc.leapsbounds.block.GatewayBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -17,7 +18,7 @@ public class ModBlocks
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Reference.MOD_ID);
 
     public static final DeferredBlock<Block> GATEWAY = registerBlock("gateway",
-            properties -> new Block(properties
+            properties -> new GatewayBlock(properties
                     .strength(4f)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.IRON)));
